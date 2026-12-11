@@ -7,7 +7,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { groupByName } from '../data';
 import { CardHeader, CardBody } from '../components/CardItem';
 import GroupButtons from '../components/GroupButtons';
-import { StageBar, StageInfo, QuickPaths, FIRST_STAGE, stageLabel, STAGE_INFO_SLUG, QUICK_PATHS_SLUG } from '../components/StageBar';
+import { StageBar, StageInfo, QuickPaths, FIRST_STAGE, STAGES, stageLabel, STAGE_INFO_SLUG, QUICK_PATHS_SLUG } from '../components/StageBar';
 
 // 卡片較多的頁面：不用手風琴，改用頁面上方的分組按鈕列（點按鈕，下面直接顯示內容）
 const BUTTON_LAYOUT_SLUGS = ['prefit', 'prefit-flow', 'detail-flow', 'upload'];
@@ -15,6 +15,9 @@ const BUTTON_LAYOUT_SLUGS = ['prefit', 'prefit-flow', 'detail-flow', 'upload'];
 // 依開發階段分流的頁面：上方多一排 Stage 按鈕，只顯示該階段的卡片
 const STAGE_LAYOUT_SLUGS = ['prefit-flow', 'detail-flow'];
 const SKIP_NOTE = { 'prefit-flow': '不需 Prefit', 'detail-flow': '不需細節' };
+// 細節流程：CRS、對條格要做完整細節（客人要看外觀），所以這頁六個階段都能點
+const ENABLE_ALL_STAGES = ['detail-flow'];
+const FULL_DETAIL_STAGES = ['CRS', 'PLACEMENT'];
 
 // 一般（唯讀）檢視：依 group_name 分子群組，每群組一個 Collapse
 function ReadView({ entries }) {
@@ -63,7 +66,10 @@ function SortableRow({ entry }) {
 export default function SectionPage({ section, data }) {
   const { message } = App.useApp();
   const isStageLayout = STAGE_LAYOUT_SLUGS.includes(section.slug);
-  const [stage, setStage] = useState(FIRST_STAGE);
+  const [stagePick, setStage] = useState(FIRST_STAGE);
+  // 細節流程選了 CRS／對條格後切到 Prefit流程，那兩個階段在 Prefit 是反灰的，退回第一個階段
+  const stage = (!ENABLE_ALL_STAGES.includes(section.slug) && STAGES.find((s) => s.key === stagePick)?.skip)
+    ? FIRST_STAGE : stagePick;
 
   const sectionEntries = useMemo(
     () => data.entries
@@ -111,7 +117,7 @@ export default function SectionPage({ section, data }) {
     <div>
       {isStageLayout && (
         <>
-          <StageBar value={stage} onChange={setStage} skipNote={SKIP_NOTE[section.slug]} />
+          <StageBar value={stage} onChange={setStage} skipNote={SKIP_NOTE[section.slug]} enableAll={ENABLE_ALL_STAGES.includes(section.slug)} />
           <StageInfo entry={stageInfo} />
           <QuickPaths entry={quickPaths} />
         </>
@@ -138,7 +144,11 @@ export default function SectionPage({ section, data }) {
       ) : BUTTON_LAYOUT_SLUGS.includes(section.slug) ? (
         <GroupButtons
           entries={entries}
-          emptyText={isStageLayout ? `${stageLabel(stage)} 階段的內容還沒建立` : undefined}
+          emptyText={isStageLayout
+            ? (section.slug === 'detail-flow' && FULL_DETAIL_STAGES.includes(stage)
+              ? `${stageLabel(stage)} 要做完整細節（客人要看外觀），此階段的卡片還沒建立`
+              : `${stageLabel(stage)} 階段的內容還沒建立`)
+            : undefined}
         />
       ) : (
         <ReadView entries={entries} />

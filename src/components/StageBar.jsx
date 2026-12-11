@@ -3,7 +3,8 @@ import { Button, Tooltip } from 'antd';
 import { CardBody } from './CardItem';
 
 // 開發階段（原本獨立的「開發階段流程」分頁，現在併進 Prefit流程／細節流程 頁面上方）。
-// skip = 這個階段不做 Prefit 也不做細節，直接輸出 snapshot 給業務確認，所以按鈕反灰。
+// skip = 這個階段不做 Prefit，Prefit流程頁的按鈕反灰。
+// 細節流程頁與提交檢查清單用 enableAll 讓它們可點：CRS、對條格要做完整細節（客人要看外觀）。
 export const STAGES = [
   { key: 'PROTO', label: 'PROTO' },
   { key: 'FIT', label: 'FIT' },
