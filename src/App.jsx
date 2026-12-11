@@ -79,7 +79,7 @@ export default function App({ dark, onToggleDark }) {
     const section = data.sections.find((s) => s.slug === slug);
     if (!section) return <Empty description="找不到此分類" />;
     let body;
-    if (section.slug === 'checklist') body = <ChecklistPage section={section} data={data} />;
+    if (section.slug === 'checklist') body = <ChecklistPage section={section} data={data} onOpen={(s) => { setQuery(''); setSlug(s); }} />;
     else if (section.slug === 'avatar') body = <AvatarPage section={section} data={data} />;
     else if (section.slug === 'tracker-info') body = <TrackerPage section={section} data={data} />;
     else if (section.slug === 'database') body = <DatabasePage section={section} data={data} />;

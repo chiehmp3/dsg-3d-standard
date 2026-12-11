@@ -109,3 +109,9 @@ body {
 /* 表格貼齊內容寬度：欄位不會被拉到整個畫面那麼寬，左右間距才不會太遠 */
 .u3d-table { display: inline-block; max-width: 100%; }
 .u3d-table .ant-table-cell { padding-left: 18px !important; padding-right: 18px !important; }
+
+/* 提交檢查清單：進度條、段落標題、依階段的要求說明 */
+.checklist-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.checklist-group-head { font-size: 13px; font-weight: 700; letter-spacing: 0.04em; color: var(--brand); }
+.checklist-stage-req { margin-top: 6px; font-size: 13px; color: var(--text); }
+.checklist-groups.ant-collapse-ghost > .ant-collapse-item > .ant-collapse-content > .ant-collapse-content-box { padding-left: 0; padding-right: 0; }

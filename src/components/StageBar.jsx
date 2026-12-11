@@ -20,10 +20,13 @@ export const stageLabel = (key) => STAGES.find((s) => s.key === key)?.label || k
 export const STAGE_INFO_SLUG = 'stages';
 export const QUICK_PATHS_SLUG = 'quick-paths';
 
-export function StageBar({ value, onChange, skipNote }) {
+// enableAll：提交檢查清單每個階段都要檢查，反灰的階段在那頁也要能點
+export function StageBar({ value, onChange, skipNote, enableAll = false }) {
   return (
     <div className="stage-bar">
-      {STAGES.map((s, i) => (
+      {STAGES.map((st, i) => {
+        const s = enableAll ? { ...st, skip: false } : st;
+        return (
         <Fragment key={s.key}>
           {i > 0 && <span className="stage-arrow">→</span>}
           <div className="stage-cell">
@@ -43,7 +46,8 @@ export function StageBar({ value, onChange, skipNote }) {
             {s.skip && <span className="stage-note">{skipNote}</span>}
           </div>
         </Fragment>
-      ))}
+        );
+      })}
     </div>
   );
 }
