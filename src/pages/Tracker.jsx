@@ -214,7 +214,9 @@ export default function TrackerPage({ data }) {
   };
   const renderBrandGroups = (list) => {
     const { g, order } = groupBy(list, (r) => r.brand, '其他');
-    return order.map((brand) => (
+    // 品牌依字母排序（不分大小寫），「其他」固定放最後
+    const sorted = [...order].sort((a, b) => (a === '其他') - (b === '其他') || a.localeCompare(b, 'en', { sensitivity: 'base' }));
+    return sorted.map((brand) => (
       <div key={brand} style={{ marginBottom: 18 }}>
         <div style={{ fontWeight: 700, color: 'var(--brand)', margin: '10px 0 4px' }}>{brand}　<Tag>{g[brand].length}</Tag></div>
         <div style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8, padding: '4px 14px' }}>
